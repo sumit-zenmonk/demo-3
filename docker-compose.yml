@@ -1,0 +1,65 @@
+name: "bookBuddy"
+
+services:
+  pgadmin:
+    image: dpage/pgadmin4:9.8
+    ports:
+      - 5050:80
+    env_file: ./.env
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD}
+    volumes:
+      - backend_pgadmin_data:/var/lib/pgadmin
+    networks:
+      - book_buddy_network
+
+  database:
+    image: postgres:16
+    container_name: postgres_db
+    restart: always
+    env_file: ./backend/.env
+    ports:
+      - "5432:5432"
+    volumes:
+      - backend_postgres_data:/var/lib/postgresql/data
+    networks:
+      - book_buddy_network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: dockerfile
+    ports:
+      - "3000:3000"
+    command: sh -c "npm run build && npm run dev"
+    env_file: ./frontend/.env
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules 
+    networks:
+      - book_buddy_network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: dockerfile
+    ports:
+      - "9001:9001"
+    command: sh -c "npm run build && npm run start:dev"
+    env_file: ./backend/.env
+    environment:
+      DB_POSTGRES_HOST: database
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    networks:
+      - book_buddy_network
+
+volumes:
+  backend_postgres_data: {}
+  backend_pgadmin_data: {}
+
+networks:
+  book_buddy_network:
+    driver: bridge

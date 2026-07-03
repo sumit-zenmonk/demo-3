@@ -1,0 +1,188 @@
+register user 
+
+curl --location 'http://localhost:9001/auth/register' \
+--header 'Accept: */*' \
+--header 'Accept-Language: en-US,en;q=0.9' \
+--header 'Connection: keep-alive' \
+--header 'Content-Type: application/json' \
+--header 'Origin: http://localhost:3000' \
+--header 'Referer: http://localhost:3000/' \
+--header 'Sec-Fetch-Dest: empty' \
+--header 'Sec-Fetch-Mode: cors' \
+--header 'Sec-Fetch-Site: same-site' \
+--header 'User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36' \
+--header 'sec-ch-ua: "Not;A=Brand";v="8", "Chromium";v="150", "Google Chrome";v="150"' \
+--header 'sec-ch-ua-mobile: ?0' \
+--header 'sec-ch-ua-platform: "Linux"' \
+--header 'Cookie: __next_hmr_refresh_hash__=19' \
+--data-raw '{
+    "username": "user1@gmail.com",
+    "email": "s@gmail.com",
+    "password": "123",
+    "role": "user"
+}'
+
+
+
+
+
+
+
+login user
+
+curl --location 'http://localhost:9001/auth/login' \
+--header 'Accept: */*' \
+--header 'Accept-Language: en-US,en;q=0.9' \
+--header 'Connection: keep-alive' \
+--header 'Content-Type: application/json' \
+--header 'Origin: http://localhost:3000' \
+--header 'Referer: http://localhost:3000/' \
+--header 'Sec-Fetch-Dest: empty' \
+--header 'Sec-Fetch-Mode: cors' \
+--header 'Sec-Fetch-Site: same-site' \
+--header 'User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36' \
+--header 'sec-ch-ua: "Not;A=Brand";v="8", "Chromium";v="150", "Google Chrome";v="150"' \
+--header 'sec-ch-ua-mobile: ?0' \
+--header 'sec-ch-ua-platform: "Linux"' \
+--header 'Cookie: __next_hmr_refresh_hash__=19' \
+--data-raw '{
+    "text": "user1@gmail.com",
+    "password": "123"
+}'
+
+
+
+
+
+
+
+
+create book
+
+curl --location 'http://localhost:9001/book' \
+--header 'Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1dWlkIjoiZThhMTE5YTYtNmE1Ny00ZTgzLTgwZWEtZjQ4YmYxZWE1ODg4IiwiZW1haWwiOiJ1c2VyMTE0MzIyNEBnbWFpbC5jb20iLCJ1c2VybmFtZSI6InVzZXIxQGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc4MzA2NjMwM30.F7qAwx1khqh2hKvP7i5CkE9mo5PIa6qJplNktnGJ0O0' \
+--header 'Content-Type: application/json' \
+--data '{
+    "title": "fuck",
+    "genre": "thriller scri -fi",
+    "total_available_copies": 123,
+    "cover_image": "http"
+}'
+
+
+
+
+
+
+
+
+update book
+
+curl --location --request PATCH 'http://localhost:9001/book/915aefe2-f08a-4fd7-9f26-4af45694e4a0' \
+--header 'Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1dWlkIjoiZThhMTE5YTYtNmE1Ny00ZTgzLTgwZWEtZjQ4YmYxZWE1ODg4IiwiZW1haWwiOiJ1c2VyMTE0MzIyNEBnbWFpbC5jb20iLCJ1c2VybmFtZSI6InVzZXIxQGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc4MzA2NjMwM30.F7qAwx1khqh2hKvP7i5CkE9mo5PIa6qJplNktnGJ0O0' \
+--header 'Content-Type: application/json' \
+--data '{
+    "title": "fuck 2",
+    "genre": "thriller scri -fi",
+    "total_available_copies": 123,
+    "cover_image": "http"
+}'
+
+
+
+
+
+
+
+
+delete book
+
+curl --location --request DELETE 'http://localhost:9001/book/392643b4-2f9b-42cb-ba04-ee5d6548c6a7' \
+--header 'Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1dWlkIjoiMzcxODFlODYtNDdiNC00M2ZlLTg3NGQtYTkxNTRkNDIyOTU1IiwiZW1haWwiOiJ1c2VyMTE0MzIyNEBnbWFpbC5jb20iLCJ1c2VybmFtZSI6InVzZXIxQGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc4MzA2MzQwMn0.uCj2leztxcnXy5Va1RbG2X8h8MFBer91f6LuOPBwaz4' \
+--data ''
+
+
+
+
+
+
+
+
+
+get all book listing
+
+curl --location 'http://localhost:9001/book?limit=10&offset=0&title=%22%22&genre=%22%22' \
+--header 'Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1dWlkIjoiMTc0ZjZkZGEtNjE2NC00MDhjLWFlNGMtYjE5MWM0ZWI5MjZmIiwiZW1haWwiOiJzQGdtYWlsLmNvbSIsInVzZXJuYW1lIjoidXNlcjFAZ21haWwuY29tIiwicm9sZSI6InVzZXIiLCJpYXQiOjE3ODMwNzI1MjJ9.Nnat4Oq65ua0pmPInvb_wrkURE_XCKUeIEWi0QS9hDc' \
+--data ''
+
+
+
+
+
+
+
+
+
+create borrow book
+
+curl --location 'http://localhost:9001/borrow/book' \
+--header 'Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1dWlkIjoiMTc0ZjZkZGEtNjE2NC00MDhjLWFlNGMtYjE5MWM0ZWI5MjZmIiwiZW1haWwiOiJzQGdtYWlsLmNvbSIsInVzZXJuYW1lIjoidXNlcjFAZ21haWwuY29tIiwicm9sZSI6InVzZXIiLCJpYXQiOjE3ODMwNzI1MjJ9.Nnat4Oq65ua0pmPInvb_wrkURE_XCKUeIEWi0QS9hDc' \
+--header 'Content-Type: application/json' \
+--data '{
+    "book_uuid": "47b9147a-c14b-469e-a391-de06433b7660"
+}'
+
+
+
+
+
+
+
+
+
+get borrow book listing
+
+curl --location 'http://localhost:9001/borrow/book?limit=10&offset=1&name=Lord%20of%20the%20Flies&genre=Poetry' \
+--header 'Accept: */*' \
+--header 'Accept-Language: en-US,en;q=0.9' \
+--header 'Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1dWlkIjoiMGNiYzhiNWMtZDk3ZC00YjJkLTg2YzQtNTcxM2I0ODNkZWU0IiwiZW1haWwiOiJ1c2VyMTExQGdtYWlsLmNvbSIsInVzZXJuYW1lIjoidXNlcjFAZ21haWwuY29tIiwicm9sZSI6InVzZXIiLCJpYXQiOjE3ODMwNzc5MjZ9.W0dUL4-555QT1MaWyfZD07ieGX-kLw-oBcQzARSvudI' \
+--header 'Connection: keep-alive' \
+--header 'Content-Type: application/json' \
+--header 'If-None-Match: W/"a63-D55FMGGSC8SToLANcw+s69xj+JI"' \
+--header 'Origin: http://localhost:3000' \
+--header 'Referer: http://localhost:3000/' \
+--header 'Sec-Fetch-Dest: empty' \
+--header 'Sec-Fetch-Mode: cors' \
+--header 'Sec-Fetch-Site: same-site' \
+--header 'User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36' \
+--header 'sec-ch-ua: "Not;A=Brand";v="8", "Chromium";v="150", "Google Chrome";v="150"' \
+--header 'sec-ch-ua-mobile: ?0' \
+--header 'sec-ch-ua-platform: "Linux"'
+
+
+
+
+
+
+
+
+
+get completed book listing
+
+curl --location 'http://localhost:9001/borrow/book/completed?limit=10&offset=0' \
+--header 'Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1dWlkIjoiZmEyZGNjNmEtYTIyZC00ZjY1LTlmYWYtM2JhMDBkMGExNTk4IiwiZW1haWwiOiJzQGdtYWlsLmNvbSIsInVzZXJuYW1lIjoidXNlcjFAZ21haWwuY29tIiwicm9sZSI6InVzZXIiLCJpYXQiOjE3ODMwNjYzMzh9.lUz8A5xqHDy2ofhwv4maIauIOeWa6gVDzmho3ZuUfns' \
+--data ''
+
+
+
+
+
+
+
+
+
+return book 
+
+curl --location --request PATCH 'http://localhost:9001/borrow/book/return/6f198658-96ca-4612-a34b-1d3347f44380' \
+--header 'Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1dWlkIjoiMzcxODFlODYtNDdiNC00M2ZlLTg3NGQtYTkxNTRkNDIyOTU1IiwiZW1haWwiOiJ1c2VyMTE0MzIyNEBnbWFpbC5jb20iLCJ1c2VybmFtZSI6InVzZXIxQGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc4MzA2MzQwMn0.uCj2leztxcnXy5Va1RbG2X8h8MFBer91f6LuOPBwaz4' \
+--data ''
